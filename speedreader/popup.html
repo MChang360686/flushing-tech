@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Speed Reader</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    width:290px;
+    font-family:'Segoe UI', system-ui, sans-serif;
+    font-size:14px;
+    padding:20px;
+    transition: background .2s, color .2s;
+  }
+  body.dark  { background:#1a1a2e; color:#e2e8f0; }
+  body.light { background:#ffffff; color:#1a202c; }
+
+  .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  h2 { font-size:16px; font-weight:700; }
+  #theme-toggle {
+    background:none; border:none; cursor:pointer; font-size:18px; padding:2px 6px;
+    border-radius:6px; transition:background .2s;
+  }
+  #theme-toggle:hover { background:rgba(128,128,128,.15); }
+
+  .sub { font-size:12px; margin-bottom:20px; }
+  body.dark  .sub { color:#718096; }
+  body.light .sub { color:#718096; }
+
+  .row { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  label { min-width:82px; font-size:13px; }
+  body.dark  label { color:#a0aec0; }
+  body.light label { color:#4a5568; }
+
+  input[type=range] { flex:1; accent-color:#e63946; }
+  .val { font-size:12px; min-width:52px; text-align:right; }
+  body.dark  .val { color:#e2e8f0; }
+  body.light .val { color:#1a202c; }
+
+  input[type=color] { width:36px; height:28px; border:none; border-radius:6px; background:none; cursor:pointer; padding:0; }
+
+  .hint {
+    font-size:11px; text-align:center; line-height:1.6;
+    border-top:1px solid; padding-top:14px; margin-top:4px;
+  }
+  body.dark  .hint { color:#4a5568; border-color:#2d3748; }
+  body.light .hint { color:#a0aec0; border-color:#e2e8f0; }
+  body.dark  .hint strong { color:#718096; }
+  body.light .hint strong { color:#718096; }
+
+  .section-label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+  margin-bottom: 6px;
+  }
+  body.dark  .section-label { color: #4a5568; }
+  body.light .section-label { color: #a0aec0; }
+
+  textarea {
+    width: 100%; border-radius: 8px; padding: 8px 10px;
+    font-size: 13px; resize: vertical; border: 1px solid;
+    font-family: inherit; margin-bottom: 8px;
+  }
+  body.dark  textarea { background:#16213e; color:#e2e8f0; border-color:#2d3748; }
+  body.light textarea { background:#f7fafc; color:#1a202c; border-color:#e2e8f0; }
+
+  #launch-btn {
+    width: 100%; padding: 9px; border-radius: 8px; border: none;
+    background: #e63946; color: #fff; font-size: 14px;
+    font-weight: 600; cursor: pointer; margin-bottom: 14px;
+    transition: background .18s;
+  }
+  #launch-btn:hover { background: #c1121f; }
+</style>
+</head>
+<body class="dark">
+<div class="top">
+  <h2>⚡ Speed Reader</h2>
+  <button id="theme-toggle" title="Toggle theme">☀️</button>
+</div>
+<p class="sub">Highlight text → right-click → Speed Read</p>
+
+<div class="row">
+  <label>Speed</label>
+  <input type="range" id="wpm" min="50" max="1000" step="10">
+  <span class="val" id="wpm-val">— wpm</span>
+</div>
+<div class="row">
+  <label>Text Size</label>
+  <input type="range" id="size" min="18" max="80" step="2">
+  <span class="val" id="size-val">—px</span>
+</div>
+<div class="row">
+  <label>ORP Color</label>
+  <input type="color" id="orp-color">
+  <span class="val" id="orp-color-val" style="font-size:11px"></span>
+</div>
+
+<p class="hint">
+  <strong>Keyboard shortcuts</strong><br>
+  Space = play/pause &nbsp;·&nbsp; Esc = close<br>
+  A/S = font −/+ &nbsp;·&nbsp; D/F = ←10/→10 words
+</p>
+
+<div class="section-label">Or type / paste text here</div>
+<textarea id="manual-text" placeholder="Paste any text to speed read…" rows="4"></textarea>
+<button id="launch-btn">⚡ Launch Reader</button>
+
+<script src="popup.js"></script>
+</body>
+</html>
